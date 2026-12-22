@@ -12,3 +12,6 @@ private_data/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Streamlit secrets (passwords and settings for the cloud)
+.streamlit/secrets.toml

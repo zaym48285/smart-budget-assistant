@@ -39,7 +39,7 @@ def test_add_expense_checks_then_saves_only_after_confirmation():
     assert len(list_expenses(page.session_state["database"])) == expenses_before
     button(page, "Save expense").click().run()
     assert not page.exception
-    assert "Saved Rs 500 for transport" in page.success[0].value
+    assert "Saved Rs 500 for transport" in page.toast[0].value
     assert len(list_expenses(page.session_state["database"])) == expenses_before + 1
 
 
@@ -53,7 +53,8 @@ def test_dashboard_shows_a_clear_status():
     """The dashboard shows one coloured message about the budget."""
     page = open_page("website_pages/dashboard.py")
     messages = [element.value for element in [*page.success, *page.warning, *page.error, *page.info]]
-    assert any(word in " ".join(messages) for word in ["Safe", "Close to budget", "Likely to go over", "day 5"])
+    assert any(word in " ".join(messages) for word in ["On track", "Close to budget", "Likely to go over", "day 5"])
+    assert "You have Rs" in " ".join(messages) or "already" in " ".join(messages)
 
 
 def test_history_deletes_only_after_confirmation():
@@ -73,4 +74,4 @@ def test_settings_adds_a_fixed_cost():
     page.number_input[1].set_value(2500)
     button(page, "Add fixed cost").click().run()
     assert not page.exception
-    assert "Added Gym" in page.success[0].value
+    assert "Added Gym" in page.toast[0].value

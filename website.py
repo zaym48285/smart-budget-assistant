@@ -11,6 +11,7 @@ pages = [
     st.Page("website_pages/settings.py", title="Settings", icon=":material/settings:"),
 ]
 st.sidebar.title("Smart Monthly Budget Assistant")
+st.sidebar.caption("Type expenses in Roman Urdu or English. See where your month is heading.")
 if is_demo_mode():
     st.sidebar.info("Demo mode: sample data only. Nothing you add is saved.")
 st.navigation(pages).run()

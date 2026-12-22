@@ -1,0 +1,20 @@
+# Look and behaviour of the website. Streamlit reads this file automatically.
+
+[theme]
+base = "light"
+primaryColor = "#2F5BD3"              # one calm blue for buttons, links and charts
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F5FA"  # sidebar and input boxes
+textColor = "#1E2533"
+borderColor = "#DDE2EC"
+font = "sans-serif"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseRadius = "medium"
+chartCategoricalColors = ["#2F5BD3"]
+
+[client]
+showErrorDetails = "none"   # users never see technical error text
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false    # no usage data leaves the computer
