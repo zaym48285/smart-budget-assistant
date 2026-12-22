@@ -19,9 +19,9 @@
   ],
   "validation_accuracy": 0.8056,
   "validation_macro_f1": 0.8112,
-  "confidence_level": 0.65,
-  "validation_share_asked": 0.5694,
-  "validation_accuracy_when_not_asked": 0.9677,
+  "confidence_level": 0.45,
+  "validation_share_asked": 0.2639,
+  "validation_accuracy_when_not_asked": 0.9245,
   "data_note": "AI-generated training and validation sentences",
   "comparison_models": {
     "logistic_regression_training_only": {
