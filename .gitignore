@@ -1,0 +1,14 @@
+# Private data and local database: never on GitHub
+private_data/
+*.db
+*.sqlite
+
+# Plan and proposal documents
+*implementation plan*
+*proposal*
+
+# Python and virtual environment
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
