@@ -18,6 +18,8 @@ Run the tests with `python -m pytest`.
 Check a sentences file with `python check_sentences.py private_data/training_sentences.csv`.
 It prints row numbers only, never the sentences.
 
+Score the amount finder with `python score_amount_finder.py private_data/validation_sentences.csv`.
+
 ## Folders
 
 - `website.py` and `website_pages/`: the website
