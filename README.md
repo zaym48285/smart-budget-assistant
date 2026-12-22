@@ -15,6 +15,9 @@ streamlit run website.py
 
 Run the tests with `python -m pytest`.
 
+Check a sentences file with `python check_sentences.py private_data/training_sentences.csv`.
+It prints row numbers only, never the sentences.
+
 ## Folders
 
 - `website.py` and `website_pages/`: the website
