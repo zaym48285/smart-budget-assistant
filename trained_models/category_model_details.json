@@ -2,8 +2,8 @@
   "chosen_model": "logistic_regression_with_templates",
   "settings": {
     "ngram_range": [
-      2,
-      4
+      1,
+      5
     ],
     "strength": 10.0
   },
@@ -17,56 +17,56 @@
     "education",
     "other"
   ],
-  "validation_accuracy": 0.5833,
-  "validation_macro_f1": 0.5764,
-  "confidence_level": 0.75,
-  "validation_share_asked": 0.7639,
-  "validation_accuracy_when_not_asked": 1.0,
+  "validation_accuracy": 0.8056,
+  "validation_macro_f1": 0.8112,
+  "confidence_level": 0.65,
+  "validation_share_asked": 0.5694,
+  "validation_accuracy_when_not_asked": 0.9677,
   "data_note": "AI-generated training and validation sentences",
   "comparison_models": {
     "logistic_regression_training_only": {
       "settings": {
         "ngram_range": [
-          2,
-          4
+          1,
+          5
         ],
-        "strength": 1.0
+        "strength": 10.0
       },
-      "validation_accuracy": 0.4583,
-      "validation_macro_f1": 0.4498
+      "validation_accuracy": 0.7361,
+      "validation_macro_f1": 0.737
     },
     "logistic_regression_with_templates": {
       "settings": {
         "ngram_range": [
-          2,
-          4
+          1,
+          5
         ],
         "strength": 10.0
       },
-      "validation_accuracy": 0.5833,
-      "validation_macro_f1": 0.5764
+      "validation_accuracy": 0.8056,
+      "validation_macro_f1": 0.8112
     },
     "naive_bayes_training_only": {
       "settings": {
         "ngram_range": [
-          2,
-          4
+          1,
+          5
         ],
-        "strength": 0.5
+        "strength": 0.1
       },
-      "validation_accuracy": 0.4583,
-      "validation_macro_f1": 0.4341
+      "validation_accuracy": 0.7083,
+      "validation_macro_f1": 0.6954
     },
     "naive_bayes_with_templates": {
       "settings": {
         "ngram_range": [
-          2,
-          4
+          1,
+          5
         ],
-        "strength": 0.5
+        "strength": 0.1
       },
-      "validation_accuracy": 0.5139,
-      "validation_macro_f1": 0.5036
+      "validation_accuracy": 0.75,
+      "validation_macro_f1": 0.749
     }
   },
   "library_versions": {
