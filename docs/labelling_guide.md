@@ -13,9 +13,9 @@ shown below.
 | `bills` | Electricity, gas, water, internet, mobile balance and packages, subscriptions |
 | `rent` | Rent for a room, flat, house or hostel |
 | `shopping` | Clothes, shoes, gadgets, cosmetics, household items, gifts |
-| `health` | Medicine, doctor, hospital, lab tests |
+| `health` | Medicine, doctor, hospital, lab tests, gym |
 | `education` | Fees, books, notes, photocopies, stationery, courses, exam fees |
-| `other` | Anything that fits none of the above, such as charity, gym, salon, entertainment |
+| `other` | Anything that fits none of the above, such as charity, salon, entertainment |
 
 ## Confusing cases
 
@@ -31,7 +31,7 @@ shown below.
 | Novels and magazines | `other` | Not for study |
 | Eating out, restaurant, dhaba, chai | `food` | Food is food wherever it is eaten |
 | Cinema, games, outings | `other` | Entertainment has no own category |
-| Gym membership | `other` | Fitness, not medical care |
+| Gym membership | `health` | Spent on keeping fit, like other health costs |
 | University bus pass | `transport` | Travel, even though the university sells it |
 
 ## Other rules
