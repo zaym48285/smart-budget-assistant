@@ -1,0 +1,54 @@
+{
+  "model": "LinearRegression",
+  "target_form": "per_remaining_day",
+  "inputs": [
+    "day_of_month",
+    "everyday_spending_so_far",
+    "average_daily_spending_last_7_days"
+  ],
+  "coefficients": {
+    "day_of_month": -28.6129,
+    "everyday_spending_so_far": 0.0173,
+    "average_daily_spending_last_7_days": 0.0514
+  },
+  "intercept": 1145.3086,
+  "training_days": [
+    5,
+    25
+  ],
+  "training_months": 400,
+  "first_prediction_day": 5,
+  "close_to_budget_share": 0.9,
+  "setting_errors_rupees": {
+    "remaining_total": 5289,
+    "per_remaining_day": 5143
+  },
+  "comparison_errors_rupees": {
+    "Linear Regression": {
+      "day 10": 6440,
+      "day 15": 5087,
+      "day 20": 3769,
+      "days 5 to 25": 5143
+    },
+    "Plain average (rent and bills stretched)": {
+      "day 10": 47942,
+      "day 15": 26820,
+      "day 20": 15019,
+      "days 5 to 25": 32475
+    },
+    "Fair average (fixed costs added once)": {
+      "day 10": 9615,
+      "day 15": 7164,
+      "day 20": 5197,
+      "days 5 to 25": 7453
+    }
+  },
+  "data_note": "simulated training months (made-up data)",
+  "library_versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.6.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "trained_on": "2026-12-23"
+}
