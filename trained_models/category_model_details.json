@@ -1,0 +1,79 @@
+{
+  "chosen_model": "logistic_regression_with_templates",
+  "settings": {
+    "ngram_range": [
+      2,
+      4
+    ],
+    "strength": 10.0
+  },
+  "category_names": [
+    "food",
+    "transport",
+    "bills",
+    "rent",
+    "shopping",
+    "health",
+    "education",
+    "other"
+  ],
+  "validation_accuracy": 0.5833,
+  "validation_macro_f1": 0.5764,
+  "confidence_level": 0.75,
+  "validation_share_asked": 0.7639,
+  "validation_accuracy_when_not_asked": 1.0,
+  "data_note": "AI-generated training and validation sentences",
+  "comparison_models": {
+    "logistic_regression_training_only": {
+      "settings": {
+        "ngram_range": [
+          2,
+          4
+        ],
+        "strength": 1.0
+      },
+      "validation_accuracy": 0.4583,
+      "validation_macro_f1": 0.4498
+    },
+    "logistic_regression_with_templates": {
+      "settings": {
+        "ngram_range": [
+          2,
+          4
+        ],
+        "strength": 10.0
+      },
+      "validation_accuracy": 0.5833,
+      "validation_macro_f1": 0.5764
+    },
+    "naive_bayes_training_only": {
+      "settings": {
+        "ngram_range": [
+          2,
+          4
+        ],
+        "strength": 0.5
+      },
+      "validation_accuracy": 0.4583,
+      "validation_macro_f1": 0.4341
+    },
+    "naive_bayes_with_templates": {
+      "settings": {
+        "ngram_range": [
+          2,
+          4
+        ],
+        "strength": 0.5
+      },
+      "validation_accuracy": 0.5139,
+      "validation_macro_f1": 0.5036
+    }
+  },
+  "library_versions": {
+    "python": "3.12.10",
+    "scikit-learn": "1.6.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0"
+  },
+  "trained_on": "2026-12-23"
+}
