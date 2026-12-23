@@ -37,9 +37,11 @@ Every number below comes from the final test; do not add numbers from training o
 
 ## 5. Results (final test)
 - Amount: **100%** correct (target 95%: met).
-- Category: macro F1 **0.836**, 95% interval **0.754 to 0.899** by resampling writers (target 0.80: met, but the interval reaches below it).
+- Category: macro F1 **0.836**, 95% interval **0.754 to 0.899** (target 0.80: met, but the interval reaches below it).
+  Each test sentence had its own writer ID, so the interval resampled sentences. Compare all four models: Naive Bayes with templates scored 0.866.
+- How often the app asks: 14 of 100 test sentences; right 90.7% when it does not ask.
 - Month-end prediction error: **Rs 6,440** (day 10), **Rs 4,929** (day 15), **Rs 3,817** (day 20).
-- Warning F1: **0.736**.
+- Warning F1: **0.736** (fair average 0.742, plain average 0.695).
 - Three or four typical mistakes, read yourself from the rows in `mistakes_row_numbers.csv`.
 - Charts and confusion matrix from `final_test_results`.
 

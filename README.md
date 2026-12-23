@@ -87,19 +87,45 @@ From `notebooks/final_test.ipynb`, on the 100 test sentences written by friends 
 | What | Result | Target | |
 |---|---|---|---|
 | Amount found correctly | **100%** | at least 95% | Met |
-| Category, macro F1 (Logistic Regression with templates) | **0.836** (95% interval 0.754 to 0.899, resampling writers) | at least 0.80 | Met |
+| Category, macro F1 (Logistic Regression with templates) | **0.836** (95% interval 0.754 to 0.899) | at least 0.80 | Met |
 | Month-end prediction, average error | **Rs 6,440** on day 10, **Rs 4,929** on day 15, **Rs 3,817** on day 20 | none set | Reported |
 | Over-budget warning, F1-score | **0.736** | none set | Reported |
 
 The category score meets the target, but the lower end of its interval (0.754) is below 0.80, so with
-a different group of friends it could fall short.
+a different group of friends it could fall short. The interval was meant to resample whole writers, but every
+test sentence had its own writer ID, so in practice it resampled single sentences.
+
+On the test sentences the app asked the user about 14 of 100 sentences, and was right 90.7% of the time when
+it did not ask.
+
+### Comparison with the other methods (same final test)
+
+| Category model | Macro F1 |
+|---|---|
+| Logistic Regression, training sentences only | 0.847 |
+| **Logistic Regression with templates (the app's model)** | **0.836** |
+| Naive Bayes, training sentences only | 0.833 |
+| Naive Bayes with templates | 0.866 |
+
+The app's model was chosen on the validation sentences before the test, and was not changed afterwards.
+On the test, Naive Bayes with templates did best; all four are within each other's confidence intervals.
+
+| Month-end prediction, average error | Day 10 | Day 15 | Day 20 | Warning F1 (average) |
+|---|---|---|---|---|
+| **Linear Regression (the app)** | **Rs 6,440** | **Rs 4,929** | **Rs 3,817** | **0.736** |
+| Fair average (fixed costs added once) | Rs 8,744 | Rs 6,872 | Rs 5,193 | 0.742 |
+| Plain average (rent and bills stretched) | Rs 45,780 | Rs 26,125 | Rs 14,374 | 0.695 |
+
+Linear Regression predicts the month-end total best on every day. For the over-budget warning, the fair
+average is about as good (0.742 against 0.736).
 
 ## Limitations
 
 - **The models learned from AI-written sentences.** Real users write in more varied ways; 100 test sentences is a small check.
 - **The category interval is wide** (0.754 to 0.899), because the test has only about 12 sentences per category.
+  Every test sentence had its own writer ID, so the interval could not account for sentences by the same person.
 - **The month-end model learned from simulated months.** Real students' spending may follow other patterns, so the prediction errors could be larger in real use.
-- **The prediction is still Rs 3,800 to Rs 6,400 off on average**, and the warning F1 of 0.736 means some warnings are wrong and some over-budget months are missed.
+- **The prediction is still Rs 3,800 to Rs 6,400 off on average**, and the warning F1 of 0.736 means some warnings are wrong and some over-budget months are missed. The simpler fair average warns about as well.
 - **Amounts in unusual spellings** that are not in the number-word list are not found; the user then types the amount.
 - **Fixed costs are matched by type and amount** (within 25%). A bill that changes a lot from month to month may not be matched.
 - **Demo mode keeps nothing:** visitor data disappears when they leave. The real version saves only on the user's own computer.

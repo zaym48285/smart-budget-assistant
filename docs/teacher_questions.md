@@ -25,9 +25,9 @@ It is the F1-score worked out for each category and then averaged, so every cate
 that does well only on common categories cannot hide its weak ones.
 
 **6. Your macro F1 is 0.836, but the interval is 0.754 to 0.899. What does that mean?**
-With other friends writing the sentences, the score could reasonably be anywhere in that range. I resampled
-whole writers because one person's sentences are similar. The interval is wide because the test has only about
-12 sentences per category.
+With other friends writing the sentences, the score could reasonably be anywhere in that range. I planned to
+resample whole writers, because one person's sentences are similar, but every test sentence had its own writer
+ID, so it resampled sentences. The interval is wide because the test has only about 12 sentences per category.
 
 **7. Why not just use the average daily spending to predict the month-end?**
 Rent is paid once, on the 1st. A plain average spreads it over the month as if it were paid every day and badly
@@ -41,6 +41,10 @@ on validation data, and the final test was run once at the end, without changing
 Real expenses are saved only in a file on the user's own computer, and data files are never put on GitHub. The
 public demo keeps sample data in memory for each visitor and writes nothing. The test sentences were never
 printed or shared, and mistakes were listed by row number only.
+
+**Extra: Naive Bayes scored 0.866 on the test, higher than your model. Why not use it?**
+I chose the model on the validation sentences before the test, as is fair. Changing it after seeing the test
+would make the test score too hopeful. The four models are within each other's confidence intervals anyway.
 
 **10. What would you improve with more time?**
 Collect real sentences from more people, use the corrections users make (the app already saves them) to retrain
