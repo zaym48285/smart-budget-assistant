@@ -16,7 +16,7 @@ show_message()
 with st.form("type_expense", clear_on_submit=True, border=False):
     sentence = st.text_area("What did you spend on?", placeholder="500 ka petrol dalwaya", height=110)
     if st.form_submit_button("Check", type="primary", icon=":material/search:") and sentence.strip():
-        category, confidence, ask_user = choose_category(sentence)
+        category, _, ask_user = choose_category(sentence)
         st.session_state.draft = {"sentence": sentence.strip(), "amount": find_amount(sentence),
                                   "category": category, "ask_user": ask_user}
 

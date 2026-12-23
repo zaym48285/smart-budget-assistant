@@ -1,21 +1,15 @@
 """Checks each rule of predict_month_end."""
 import pytest
+from sklearn.linear_model import LinearRegression
 
 from budget_brain import month_end_prediction
 from budget_brain.month_end_prediction import (MODEL_FOLDER, NOT_ENOUGH_INFORMATION, budget_status,
                                                predict_month_end, prediction_inputs)
 
 
-class FixedModel:
-    """A pretend model that always predicts the same number, so results are easy to check by hand."""
-
-    def __init__(self, value):
-        self.value = value
-
-    def predict(self, inputs):
-        """Returns the same value for every row."""
-        import numpy
-        return numpy.full(len(inputs), float(self.value))
+def fixed_model(value):
+    """A tiny Linear Regression that always predicts the same number, so results are easy to check by hand."""
+    return LinearRegression().fit([[0, 0, 0], [1, 1, 1]], [value, value])
 
 
 @pytest.fixture
@@ -23,7 +17,7 @@ def model_predicting(monkeypatch):
     """Replaces the saved model with a pretend one that predicts the given amount per remaining day."""
     def use(value):
         monkeypatch.setattr(month_end_prediction, "load_month_end_model",
-                            lambda: (FixedModel(value), {"target_form": "per_remaining_day"}))
+                            lambda: (fixed_model(value), {"target_form": "per_remaining_day"}))
     return use
 
 
